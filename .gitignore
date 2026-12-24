@@ -4,3 +4,6 @@ node_modules/
 dist/
 .sign
 package-lock.json
+
+# Reproduce the household Cobalt service build.
+!standalone/service/package-lock.json

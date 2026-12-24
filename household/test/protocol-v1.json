@@ -1,0 +1,52 @@
+{
+  "manifest": {
+    "schema": 1,
+    "generation": "preproduction-fixture",
+    "sequence": 42,
+    "mode": "list",
+    "judgment_version": "fixture-v1",
+    "objects": {
+      "rules": {
+        "sha256": "f0093018449ca515164f65d1dad7b27d470b98dc3f92f7f314f973a3c42fa165",
+        "bytes": 62,
+        "count": 1
+      },
+      "block": {
+        "sha256": "ec1c6da4f67820f777938df372a89c1974a03aecf051049755f1937b79f53e9d",
+        "bytes": 25,
+        "count": 1
+      },
+      "warn": {
+        "sha256": "faa418d36e73dd2695b975f670f03a70160170a718ad264cd2986b5d280cde25",
+        "bytes": 25,
+        "count": 1
+      }
+    },
+    "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "object_bytes_utf8": {
+    "rules": "[{\"scope\":\"video\",\"subject\":\"abcdefghijk\",\"decision\":\"block\"}]",
+    "block": "UCabcdefghijklmnopqrstuv\n",
+    "warn": "UCbcdefghijklmnopqrstuvw\n"
+  },
+  "observations": {
+    "items": [
+      {
+        "event_id": "test-observation-1",
+        "kind": "warning",
+        "video_id": "opqrstuvwxy",
+        "channel_id": "UCbcdefghijklmnopqrstuvw",
+        "title": "Example",
+        "channel_title": "Channel",
+        "judgment_version": "fixture-v1"
+      }
+    ]
+  },
+  "status": {
+    "session_id": "sample-session",
+    "status_seq": 1,
+    "generation": "preproduction-fixture",
+    "sequence": 42,
+    "surface_state": "applied"
+  }
+}

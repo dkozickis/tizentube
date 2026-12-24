@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Household YouTube</title></head><body style="background:#171717;color:white;font:32px sans-serif"><main style="margin:14vh 8vw"><h1>Household YouTube</h1><p id="state">Starting the TV service…</p></main><script>
+(function(){
+  var state=document.getElementById('state');
+  try{
+    var service=tizen.application.getCurrentApplication().appInfo.packageId+'.StandaloneService';
+    tizen.application.launchAppControl(new tizen.ApplicationControl('http://tizen.org/appcontrol/operation/service'),service,
+      function(){state.textContent='TV service started. Open Household YouTube again to start the Samsung Cobalt player.';},
+      function(){state.textContent='The TV service could not start. Check the signed app installation.';});
+  }catch(e){state.textContent='This package requires a Samsung TV with Cobalt.';}
+}());
+</script></body></html>

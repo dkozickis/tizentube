@@ -1,0 +1,37 @@
+name: Household CI
+
+on:
+  push:
+    branches: [household]
+  pull_request:
+    branches: [household]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            mods/package-lock.json
+            standalone/service/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          npm ci --prefix mods
+          npm ci --prefix standalone/service
+      - name: Run household unit tests
+        run: node --test household/test/*.test.cjs
+      - name: Build unsigned Cobalt widget
+        env:
+          HOUSEHOLD_ORIGIN: https://tizentube.example.com
+        run: node household/build.cjs dist/TizenTube-Household-Cobalt.wgt
+      - name: Verify unsigned widget
+        run: python3 household/verify.py dist/TizenTube-Household-Cobalt.wgt
+      - name: Package Tizen 10 single-app WGT
+        run: python3 tv-onboarding/package.py dist/TizenTube-Household-Cobalt.wgt dist-wgt --proxy-host 192.0.2.110

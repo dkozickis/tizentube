@@ -16,14 +16,15 @@ const defaultConfig = {
   videoSpeed: 1,
   preferredVideoQuality: 'auto',
   enableDeArrow: true,
-  enableDeArrowThumbnails: false,
+  enableDeArrowThumbnails: true,
+  deArrowThumbnailsDefaultMigrated: true,
   focusContainerColor: '#0f0f0f',
   routeColor: '#0f0f0f',
   enableFixedUI: (window.h5vcc) ? false : true,
   enableHqThumbnails: false,
   enableChapters: true,
   enableLongPress: true,
-  enableShorts: true,
+  enableShorts: false,
   dontCheckUpdateUntil: 0,
   enableWhoIsWatchingMenu: false,
   permanentlyEnableWhoIsWatchingMenu: false,
@@ -56,7 +57,7 @@ const defaultConfig = {
   videoPreferredCodec: 'any',
   launchToOnStartup: null,
   reloadHomeOnStartup: true,
-  disabledSidebarContents: [],
+  disabledSidebarContents: ['FEshorts'],
   sidebarContentsOrder: [],
   disableChannelsOnSidebar: false,
   enableUpdater: true,
@@ -77,6 +78,13 @@ let localConfig;
 
 try {
   localConfig = JSON.parse(window.localStorage[CONFIG_KEY]);
+  if (localConfig && !localConfig.deArrowThumbnailsDefaultMigrated) {
+    localConfig.enableDeArrowThumbnails = true;
+    localConfig.deArrowThumbnailsDefaultMigrated = true;
+    try {
+      window.localStorage[CONFIG_KEY] = JSON.stringify(localConfig);
+    } catch (_) {}
+  }
 } catch (err) {
   console.warn('Config read failed:', err);
   localConfig = defaultConfig;
